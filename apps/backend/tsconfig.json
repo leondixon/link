@@ -1,6 +1,6 @@
 {
   // https://nitro.build/guide/typescript
-  // "extends": "./.nitro/types/tsconfig.json",
+  "extends": "./.nitro/types/tsconfig.json",
   "compilerOptions": {
     // Module resolution
     "target": "ESNext",
@@ -9,14 +9,12 @@
     "jsx": "preserve",
     "jsxFactory": "h",
     "jsxFragmentFactory": "Fragment",
-
     // Core checks
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
-
     // Additional safety
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
@@ -24,9 +22,11 @@
     "useUnknownInCatchVariables": true,
     "noUnusedLocals": true,
     // "noUnusedParameters": true,
-
-     // Libs & paths
-    "lib": ["ESNext", "DOM"],
+    // Libs & paths
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
     "baseUrl": ".",
   }
 }

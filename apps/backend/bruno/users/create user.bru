@@ -1,0 +1,25 @@
+meta {
+  name: create user
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/users
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstName": "Leonidas",
+    "lastName": "Maxism",
+    "dateOfBirth": "2000-02-03T00:00:00.000Z",
+    "email": "king@one.only",
+    "password": "hardToCrack1£"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
