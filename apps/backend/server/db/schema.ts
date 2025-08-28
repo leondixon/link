@@ -1,4 +1,4 @@
-import { date, integer, pgEnum, pgSchema, uniqueIndex, varchar } from "drizzle-orm/pg-core";
+import { integer, pgEnum, pgSchema, uniqueIndex, varchar, date } from "drizzle-orm/pg-core";
 
 export const clubsSchema = pgSchema('clubs')
 
@@ -18,6 +18,7 @@ export const usersTable = clubsSchema.table("users", {
 export const clubsTable = clubsSchema.table('clubs', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
+  description: varchar({ length: 255 }).notNull(),
 })
 
 export const clubMembersTable = clubsSchema.table('clubs_members', {
