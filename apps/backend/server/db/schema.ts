@@ -4,6 +4,8 @@ export const clubsSchema = pgSchema('clubs')
 
 export const clubRolesEnum = pgEnum("roles", ["member", "owner", "admin"])
 
+export const userRolesEnum = pgEnum("roles", ["user", "super_admin"])
+
 export const usersTable = clubsSchema.table("users", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   firstName: varchar({ length: 255 }).notNull(),
@@ -12,7 +14,7 @@ export const usersTable = clubsSchema.table("users", {
   dateOfBirth: date().notNull(),
   passwordHash: varchar({ length: 255 }).notNull(),
   salt: varchar({ length: 255 }).notNull(),
-  role: clubRolesEnum()
+  role: userRolesEnum()
 });
 
 export const clubsTable = clubsSchema.table('clubs', {
@@ -23,7 +25,8 @@ export const clubsTable = clubsSchema.table('clubs', {
 
 export const clubMembersTable = clubsSchema.table('clubs_members', {
   userId: integer("user_id").notNull().references(() => usersTable.id, { onDelete: 'cascade' }),
-  clubId: integer('club_id').notNull().references(() => clubsTable.id, { onDelete: 'cascade' })
+  clubId: integer('club_id').notNull().references(() => clubsTable.id, { onDelete: 'cascade' }),
+  role: clubRolesEnum(),
 }, (table) => {
   return {
     clubUserIdx: uniqueIndex('club_user_index').on(table.userId, table.clubId),

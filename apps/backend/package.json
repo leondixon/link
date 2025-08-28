@@ -3,15 +3,17 @@
   "private": true,
   "scripts": {
     "build": "nitro build",
-    "dev": "nitro dev",
+    "dev": "PORT=4000 nitro dev",
     "db:studio": "drizzle-kit studio"
   },
   "devDependencies": {
     "@types/pg": "^8.15.5",
+    "dayjs": "^1.11.15",
     "drizzle-kit": "^0.31.4",
     "h3": "^1.15.4",
     "nitropack": "^2.12.4",
-    "tsx": "^4.20.4"
+    "tsx": "^4.20.4",
+    "vitest": "^3.2.4"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

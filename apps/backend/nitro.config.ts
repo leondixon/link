@@ -6,7 +6,8 @@ export default defineNitroConfig({
   srcDir: "server",
   imports: {
     dirs: [
-      './server/db/*'
+      './server/db/*',
+      './server/schemas/*'
     ]
   }
 });

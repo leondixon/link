@@ -12,12 +12,25 @@ post {
 
 body:json {
   {
-    "firstName": "{{$randomFirstName}}",
+    "firstName": "{{$randomFileName}}",
     "lastName": "{{$randomLastName}}",
-    "dateOfBirth": "{{$isoTimestamp}}",
+    "dateOfBirth": "{{DOB}}",
     "email": "{{$randomEmail}}",
     "password": "{{$randomPassword}}"
   }
+}
+
+script:pre-request {
+  const currentYear = new Date().getFullYear()
+  console.log(currentYear)
+  const year = currentYear - (Math.floor(Math.random() * 54) + 19);
+  let month = String(Math.floor(Math.random() * 12) + 1)
+  if (month.length === 1)
+    month = `0${month}`
+  let day = String(Math.floor(Math.random() * 28) + 1)
+  if (day.length === 1)
+    day = `0${day}`
+  bru.setVar("DOB",`${year}-${month}-${day}`)
 }
 
 settings {

@@ -1,12 +1,15 @@
 import bcrypt from "bcryptjs";
+import { dateOfBirthAtLeast18Schema } from "server/schemas/users";
 import z from "zod";
+
+
 
 const userSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   email: z.email(),
   password: z.string(),
-  dateOfBirth: z.iso.datetime(),
+  dateOfBirth: dateOfBirthAtLeast18Schema,
 })
 
 export default defineEventHandler(async (event) => {
