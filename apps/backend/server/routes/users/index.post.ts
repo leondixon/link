@@ -6,7 +6,7 @@ const userSchema = z.object({
   lastName: z.string(),
   email: z.email(),
   password: z.string(),
-  dateOfBirth: z.iso().datetime(),
+  dateOfBirth: z.iso.datetime(),
 })
 
 export default defineEventHandler(async (event) => {
