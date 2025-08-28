@@ -5,18 +5,18 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/users
+  url: {{baseUrl}}/users
   body: json
   auth: inherit
 }
 
 body:json {
   {
-    "firstName": "Leonidas",
-    "lastName": "Maxism",
-    "dateOfBirth": "2000-02-03T00:00:00.000Z",
-    "email": "king@one.only",
-    "password": "hardToCrack1£"
+    "firstName": "{{$randomFirstName}}",
+    "lastName": "{{$randomLastName}}",
+    "dateOfBirth": "{{$isoTimestamp}}",
+    "email": "{{$randomEmail}}",
+    "password": "{{$randomPassword}}"
   }
 }
 
