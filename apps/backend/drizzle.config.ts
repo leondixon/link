@@ -1,18 +1,19 @@
-import 'dotenv/config';
-import { defineConfig } from 'drizzle-kit';
+import process from 'node:process'
+import { defineConfig } from 'drizzle-kit'
+import 'dotenv/config'
 
 export default defineConfig({
   out: './drizzle',
-  schema: './server/db/schema.ts',
+  schema: './server/db/schemas',
   dialect: 'postgresql',
   dbCredentials: {
     host: process.env.DB_HOST!,
     port: 5432,
-    database: "postgres",
+    database: 'postgres',
     user: 'postgres',
-    password: "linkup",
-    ssl: false
+    password: 'linkup',
+    ssl: false,
   },
   casing: 'snake_case',
-  schemaFilter: ['public', 'clubs']
-});
+  schemaFilter: ['public', 'clubs'],
+})

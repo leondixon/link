@@ -1,19 +1,20 @@
-import { it, describe, expect } from 'vitest'
-import { dateOfBirthAtLeast18Schema, isoDateSchema } from '.'
 import dayjs from 'dayjs'
+import { describe, expect, it } from 'vitest'
+import { dateOfBirthAtLeast18Schema, isoDateSchema } from '.'
 
-describe('ISO (YYYY-MM-DD) parsing', () => {
+describe('iSO (YYYY-MM-DD) parsing', () => {
   it('given an a valid date, successfully parse', () => {
-    const date = "2000-03-02"
+    const date = '2000-03-02'
     expect(isoDateSchema.parse(date)).toBe(date)
   })
 
   it('given an invalid date, throw an invalid format zod error', () => {
-    const date = "2000-03-02T00:00:00.000Z"
+    const date = '2000-03-02T00:00:00.000Z'
     const result = isoDateSchema.safeParse(date)
 
     expect(result.success).toBe(false)
-    if (result.success) return
+    if (result.success)
+      return
 
     const errors = result.error.issues
     expect(errors).toHaveLength(1)
@@ -34,7 +35,8 @@ describe('ISO (YYYY-MM-DD) parsing', () => {
       const result = dateOfBirthAtLeast18Schema.safeParse(date18YearsAgo)
 
       expect(result.success).toBe(false)
-      if (result.success) return
+      if (result.success)
+        return
 
       const errors = result.error.issues
       expect(errors).toHaveLength(1)

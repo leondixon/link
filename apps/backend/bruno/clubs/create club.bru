@@ -1,0 +1,15 @@
+meta {
+  name: create club
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/clubs
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

@@ -4,23 +4,9 @@
   "compilerOptions": {
     // Module resolution
     "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "jsx": "preserve",
     "jsxFactory": "h",
     "jsxFragmentFactory": "Fragment",
-    // Core checks
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
-    // Additional safety
-    "forceConsistentCasingInFileNames": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "useUnknownInCatchVariables": true,
-    "noUnusedLocals": true,
     // "noUnusedParameters": true,
     // Libs & paths
     "lib": [
@@ -28,5 +14,29 @@
       "DOM"
     ],
     "baseUrl": ".",
-  }
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "server/router": ["../../server/router.ts"]
+    },
+    "resolveJsonModule": true,
+    // Core checks
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "useUnknownInCatchVariables": true,
+    "declaration": true,
+    "declarationDir": "./dist/types",
+    "noEmit": true,
+    "outDir": "dist",
+    "allowSyntheticDefaultImports": true,
+    // Additional safety
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

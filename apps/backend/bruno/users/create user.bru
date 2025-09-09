@@ -5,18 +5,22 @@ meta {
 }
 
 post {
-  url: {{baseUrl}}/users
+  url: {{baseUrl}}/api/user/sign-up
   body: json
   auth: inherit
 }
 
+headers {
+  Content-Type: application/json
+}
+
 body:json {
   {
-    "firstName": "{{$randomFirstName}}",
+  //   "firstName": "{{$randomFirstName}}",
     "lastName": "{{$randomLastName}}",
     "dateOfBirth": "{{DOB}}",
     "email": "{{$randomEmail}}",
-    "password": "{{$randomPassword}}"
+    "password": "{{$randomPassword}}"  
   }
 }
 

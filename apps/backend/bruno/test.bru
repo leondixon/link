@@ -1,0 +1,21 @@
+meta {
+  name: test
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:3001/rpc/auth/signup
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "test": "test"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
