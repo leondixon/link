@@ -1,0 +1,26 @@
+{
+  "name": "@link/schemas",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "obuild",
+    "dev": "obuild --stud",
+    "test": "vitest"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "dayjs": "^1.11.15",
+    "obuild": "^0.2.1",
+    "vitest": "^3.2.4",
+    "zod": "^4.1.3"
+  }
+}
